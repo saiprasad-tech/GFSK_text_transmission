@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<gnuradio-swig>
+  <block type="top_block">
+    <name>GFSK Text Transmission and Reception</name>
+    <block id="1" type="usrp_sink">
+      <param name="addr">addr=192.168.10.2</param>
+      <param name="channel">0</param>
+      <param name="sample_rate">320000</param>
+      <param name="center_freq">915e6</param>
+    </block>
+    <block id="2" type="usrp_source">
+      <param name="addr">addr=192.168.10.2</param>
+      <param name="channel">1</param>
+      <param name="sample_rate">320000</param>
+      <param name="center_freq">915e6</param>
+    </block>
+    <block id="3" type="gmsk_mod">
+      <param name="samples_per_symbol">2</param>
+    </block>
+    <block id="4" type="gmsk_demod">
+      <param name="samples_per_symbol">2</param>
+    </block>
+    <block id="5" type="qtgui_time_sink">
+      <param name="num_inputs">1</param>
+    </block>
+    <block id="6" type="qtgui_freq_sink">
+      <param name="num_inputs">1</param>
+    </block>
+    <block id="7" type="packet_encoder">
+      <param name="packet_len">64</param>
+    </block>
+    <block id="8" type="packet_decoder">
+      <param name="packet_len">64</param>
+    </block>
+    <connections>
+      <connection src="1" dst="3"/>
+      <connection src="2" dst="4"/>
+      <connection src="3" dst="5"/>
+      <connection src="4" dst="6"/>
+      <connection src="7" dst="1"/>
+      <connection src="2" dst="8"/>
+    </connections>
+  </block>
+</gnuradio-swig>
